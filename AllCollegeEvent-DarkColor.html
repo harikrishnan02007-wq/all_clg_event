@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AllCollegeEvent — Find Your Vibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  background:#080810;
+  color:#F0EEFF;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+button,input,textarea{font-family:inherit}
+
+/* ══ DESIGN TOKENS ══ */
+:root{
+  --bg:      #080810;
+  --bg1:     #0D0D1A;
+  --bg2:     #111120;
+  --bg3:     #181828;
+  --card:    #12121F;
+  --card2:   #1A1A2E;
+  --border:  rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+
+  /* Jewel accents — each vivid, each distinct */
+  --lime:    #AAFF00;
+  --coral:   #FF4D6D;
+  --cyan:    #00E5FF;
+  --violet:  #B06EFF;
+  --gold:    #FFD000;
+  --mint:    #00FFB2;
+  --pink:    #FF6EC7;
+  --orange:  #FF7A2F;
+
+  --text:    #F0EEFF;
+  --muted:   #8880AA;
+  --muted2:  #C4BEDE;
+  --r:       10px;
+  --r2:      16px;
+  --r3:      22px;
+}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+/* ══ NAV ══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:62px;display:flex;align-items:center;padding:0 32px;gap:4px;
+  background:rgba(8,8,16,0.97);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:2px;
+  background:linear-gradient(90deg,var(--lime),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;margin-right:20px;flex-shrink:0;
+}
+.nav-link{
+  padding:7px 15px;border-radius:8px;font-size:13px;font-weight:600;
+  color:var(--muted);cursor:pointer;border:none;background:none;transition:all .18s;
+}
+.nav-link:hover{color:var(--text);background:var(--bg2)}
+.nav-link.active{color:var(--lime);background:rgba(170,255,0,0.08)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border-radius:9px;
+  border:1px solid var(--border);background:var(--card);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;position:relative;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--border2);background:var(--card2)}
+.notif-dot{
+  position:absolute;top:8px;right:8px;width:7px;height:7px;
+  background:var(--coral);border-radius:50%;border:2px solid var(--bg);
+}
+.avatar-btn{
+  width:38px;height:38px;border-radius:9px;cursor:pointer;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:#fff;transition:all .18s;
+}
+.avatar-btn:hover{transform:scale(1.05)}
+.btn-primary{
+  padding:9px 20px;border-radius:9px;
+  background:var(--lime);color:#080810;
+  font-size:13px;font-weight:800;border:none;cursor:pointer;transition:all .18s;
+  letter-spacing:.01em;
+}
+.btn-primary:hover{background:#CCFF33;transform:translateY(-1px)}
+.btn-ghost{
+  padding:9px 20px;border-radius:9px;
+  background:transparent;border:1px solid var(--border2);color:var(--muted2);
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet)}
+
+/* ══ PAGES ══ */
+.page{display:none;padding-top:62px;min-height:100vh}
+.page.active{display:block}
+
+/* ══ TICKER ══ */
+.ticker{
+  overflow:hidden;padding:10px 0;
+  background:linear-gradient(90deg,var(--violet),var(--coral),var(--gold),var(--cyan),var(--lime),var(--violet));
+  background-size:400% 100%;
+  animation:gradShift 8s linear infinite;
+}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.ticker-track{display:flex;animation:tick 38s linear infinite;white-space:nowrap}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;padding:0 28px;
+  font-size:11px;font-weight:800;color:#080810;letter-spacing:.06em;text-transform:uppercase;
+}
+.tick-sep{opacity:.5;font-size:10px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ HERO ══ */
+.hero-wrap{background:var(--bg1);border-bottom:1px solid var(--border)}
+.hero{
+  max-width:1200px;margin:0 auto;
+  padding:56px 32px 52px;
+  display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(0,229,255,0.3);
+  background:rgba(0,229,255,0.06);
+  font-size:11px;font-weight:700;color:var(--cyan);
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:22px;
+}
+.live-ring{
+  width:8px;height:8px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 0 0 rgba(0,255,178,.5);
+  animation:ping 1.4s infinite;
+}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,255,178,.5)}70%{box-shadow:0 0 0 7px rgba(0,255,178,0)}100%{box-shadow:0 0 0 0 rgba(0,255,178,0)}}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,7vw,88px);
+  line-height:.95;letter-spacing:3px;
+  color:var(--text);margin-bottom:18px;
+}
+.hero h1 .h-lime{color:var(--lime)}
+.hero h1 .h-coral{color:var(--coral)}
+.hero p{font-size:16px;color:var(--muted2);line-height:1.7;max-width:430px;margin-bottom:30px;font-weight:400}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{
+  display:flex;gap:0;
+  border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+}
+.hs{
+  flex:1;padding:18px 20px;border-right:1px solid var(--border);
+  text-align:center;transition:background .2s;
+}
+.hs:last-child{border-right:none}
+.hs:hover{background:var(--bg2)}
+.hs-n{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--lime),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hs-l{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+
+/* Hero right — live cards */
+.hero-cards{display:flex;flex-direction:column;gap:10px}
+.hcard{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:16px 18px;cursor:pointer;transition:all .2s;
+  border-left:3px solid transparent;
+}
+.hcard:nth-child(1){border-left-color:var(--coral)}
+.hcard:nth-child(2){border-left-color:var(--cyan)}
+.hcard:nth-child(3){border-left-color:var(--violet)}
+.hcard:hover{background:var(--card2);border-color:var(--border2);transform:translateX(3px)}
+.hc-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.hc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.hc-meta{font-size:11px;color:var(--muted)}
+.hc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.hc-link{font-size:11px;font-weight:700;color:var(--lime)}
+
+/* ══ SEARCH ══ */
+.search-section{
+  background:var(--bg1);border-bottom:1px solid var(--border);
+  padding:20px 32px;
+}
+.search-inner{max-width:840px;margin:0 auto}
+.search-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--r2);padding:10px 14px;
+  transition:border-color .18s;
+}
+.search-box:focus-within{border-color:var(--cyan)}
+.si{font-size:18px;color:var(--muted);flex-shrink:0}
+.search-box input{
+  flex:1;border:none;outline:none;background:none;
+  font-size:15px;font-weight:500;color:var(--text);
+}
+.search-box input::placeholder{color:var(--muted)}
+.sdiv{width:1px;height:20px;background:var(--border);flex-shrink:0}
+.search-go{
+  padding:9px 22px;background:var(--lime);border:none;border-radius:9px;
+  color:#080810;font-size:13px;font-weight:800;cursor:pointer;transition:all .18s;
+}
+.search-go:hover{background:#CCFF33}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);
+  font-size:12px;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .18s;
+}
+.pill:hover{border-color:var(--cyan);color:var(--cyan)}
+.pill.active{background:var(--cyan);color:#080810;border-color:var(--cyan);font-weight:800}
+
+/* ══ SECTIONS ══ */
+.section{padding:48px 32px;max-width:1200px;margin:0 auto}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;color:var(--text);
+}
+.section-title span{display:inline-block}
+.see-all{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:color .15s;letter-spacing:.02em}
+.see-all:hover{color:var(--lime)}
+
+/* Colored section dividers */
+.sec-divider{
+  height:2px;margin:0;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--cyan),var(--lime));
+}
+
+/* ══ FEATURED ══ */
+.featured{
+  border-radius:var(--r3);overflow:hidden;border:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 220px;margin-bottom:28px;
+  background:var(--card);
+}
+.feat-body{padding:32px 36px}
+.feat-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--gold);margin-bottom:14px;
+}
+.feat-star{font-size:12px}
+.feat-title{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;
+  color:var(--text);margin-bottom:10px;
+}
+.feat-desc{font-size:14px;color:var(--muted2);line-height:1.65;margin-bottom:20px;max-width:480px}
+.feat-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.feat-pill{
+  padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;
+}
+.feat-metas{display:flex;gap:20px;flex-wrap:wrap}
+.fm-i{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.fm-i b{color:var(--text);font-weight:700}
+.feat-side{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:28px 20px;
+  background:linear-gradient(135deg,rgba(170,255,0,0.06),rgba(0,229,255,0.06));
+  border-left:1px solid var(--border);
+}
+.feat-icon{font-size:64px;line-height:1;filter:drop-shadow(0 0 20px rgba(170,255,0,0.4))}
+.cd-box{text-align:center;width:100%}
+.cd-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+.cd-nums{display:flex;gap:6px;justify-content:center}
+.cd-unit{text-align:center;background:var(--bg2);border-radius:8px;padding:8px 10px;min-width:44px}
+.cd-n{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--lime);letter-spacing:1px}
+.cd-s{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.feat-rsvp{
+  width:100%;padding:12px;background:var(--lime);border:none;
+  border-radius:var(--r);color:#080810;font-size:13px;font-weight:800;
+  cursor:pointer;transition:all .18s;
+}
+.feat-rsvp:hover{background:#CCFF33;transform:translateY(-1px)}
+
+/* ══ TABS ══ */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.tab{
+  padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;border:none;
+  background:none;color:var(--muted);border-bottom:2px solid transparent;
+  margin-bottom:-1px;transition:all .18s;
+}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--lime);border-bottom-color:var(--lime)}
+
+/* ══ EVENT GRID ══ */
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:16px}
+
+/* ══ EVENT CARD ══ */
+/* Each card has a colored accent determined by category */
+.ev-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  overflow:hidden;cursor:pointer;transition:all .2s;
+  border-top:3px solid transparent;
+}
+.ev-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.ev-card[data-cat="career"]{border-top-color:var(--lime)}
+.ev-card[data-cat="tech"]{border-top-color:var(--cyan)}
+.ev-card[data-cat="arts"]{border-top-color:var(--pink)}
+.ev-card[data-cat="networking"]{border-top-color:var(--violet)}
+.ev-card[data-cat="wellness"]{border-top-color:var(--mint)}
+.ev-card[data-cat="academic"]{border-top-color:var(--gold)}
+
+.ev-banner{
+  height:148px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;
+}
+.ev-badge{
+  position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+}
+.b-live{background:var(--coral);color:#fff}
+.b-free{background:var(--mint);color:#080810}
+.b-hot{background:var(--gold);color:#080810}
+.b-new{background:var(--violet);color:#fff}
+.b-virt{background:var(--cyan);color:#080810}
+.ev-save-btn{
+  position:absolute;top:8px;right:8px;width:30px;height:30px;
+  border-radius:8px;background:rgba(8,8,16,0.7);border:1px solid var(--border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:15px;transition:all .18s;color:var(--muted);
+}
+.ev-save-btn:hover,.ev-save-btn.saved{background:rgba(255,77,109,.2);color:var(--coral);border-color:var(--coral)}
+.ev-body{padding:16px}
+.ev-chips{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+.ch{padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ch-lime{background:rgba(170,255,0,.1);color:var(--lime)}
+.ch-cyan{background:rgba(0,229,255,.1);color:var(--cyan)}
+.ch-coral{background:rgba(255,77,109,.1);color:var(--coral)}
+.ch-violet{background:rgba(176,110,255,.1);color:var(--violet)}
+.ch-gold{background:rgba(255,208,0,.1);color:var(--gold)}
+.ch-mint{background:rgba(0,255,178,.1);color:var(--mint)}
+.ch-pink{background:rgba(255,110,199,.1);color:var(--pink)}
+.ch-orange{background:rgba(255,122,47,.1);color:var(--orange)}
+.ev-title{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:7px;color:var(--text)}
+.ev-meta{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;margin-bottom:14px}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px}
+.av-stack{display:flex}
+.av{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px;font-size:9px;display:flex;align-items:center;justify-content:center;background:var(--bg3)}
+.av:first-child{margin-left:0}
+.av-ct{font-size:11px;color:var(--muted);margin-left:7px;font-weight:600}
+.rsvp-btn{
+  padding:7px 14px;border-radius:8px;border:1.5px solid var(--border2);
+  background:transparent;color:var(--muted2);
+  font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;
+}
+.rsvp-btn:hover{border-color:var(--lime);color:var(--lime)}
+.rsvp-btn.going{background:var(--lime);color:#080810;border-color:var(--lime)}
+
+/* ══ XP CARD ══ */
+.xp-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:28px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.xp-card::before{
+  content:'';position:absolute;top:-40px;left:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(170,255,0,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.xp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.xp-badge-lbl{
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,208,0,.1);border:1px solid rgba(255,208,0,.2);
+  font-size:11px;font-weight:700;color:var(--gold);
+}
+.xp-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--text)}
+.xp-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.xp-track{background:var(--bg2);border-radius:999px;height:7px;overflow:hidden}
+.xp-fill{height:100%;border-radius:999px;width:0%;transition:width 1.3s ease;
+  background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.xp-info{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted);font-weight:600}
+.badges-row{display:flex;gap:8px}
+.bx{
+  width:54px;height:54px;border-radius:13px;background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;
+  transition:all .18s;position:relative;
+}
+.bx:hover:not(.lk){border-color:var(--gold);box-shadow:0 0 16px rgba(255,208,0,.2)}
+.bx.lk{opacity:.3;filter:grayscale(1)}
+.bx .tip{
+  position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;
+  background:var(--card2);border:1px solid var(--border);color:var(--muted2);
+  padding:3px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;
+}
+.bx:hover .tip{opacity:1}
+
+/* ══ LOCATIONS ══ */
+.loc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.loc-card{
+  border-radius:var(--r2);padding:22px 18px;cursor:pointer;
+  transition:all .2s;border:1px solid var(--border);
+  background:var(--card);display:flex;flex-direction:column;gap:7px;
+  position:relative;overflow:hidden;
+}
+.loc-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  transition:opacity .2s;
+}
+.loc-card:nth-child(1)::after{background:var(--lime)}
+.loc-card:nth-child(2)::after{background:var(--coral)}
+.loc-card:nth-child(3)::after{background:var(--cyan)}
+.loc-card:nth-child(4)::after{background:var(--violet)}
+.loc-card:nth-child(5)::after{background:var(--gold)}
+.loc-card:nth-child(6)::after{background:var(--mint)}
+.loc-card:nth-child(7)::after{background:var(--pink)}
+.loc-card:nth-child(8)::after{background:var(--orange)}
+.loc-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.loc-icon{font-size:26px}
+.loc-name{font-size:15px;font-weight:800;color:var(--text)}
+.loc-ct{font-size:12px;color:var(--muted);font-weight:500}
+
+/* ══ DETAIL PAGE ══ */
+.detail-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 0;
+  font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;
+  border:none;background:none;margin-bottom:20px;transition:color .15s;
+}
+.detail-back:hover{color:var(--lime)}
+.detail-banner{
+  height:260px;border-radius:var(--r2);display:flex;align-items:center;
+  justify-content:center;font-size:90px;margin-bottom:24px;
+  position:relative;border:1px solid var(--border);overflow:hidden;
+}
+.detail-banner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(170,255,0,0.04),rgba(0,229,255,0.04));
+}
+.detail-layout{display:grid;grid-template-columns:1fr 310px;gap:32px;align-items:start}
+.detail-title{
+  font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:2px;
+  color:var(--text);margin-bottom:14px;line-height:1;
+}
+.host-row{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:24px;
+}
+.host-av{width:40px;height:40px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.host-name{font-size:14px;font-weight:700;color:var(--text)}
+.host-role{font-size:11px;color:var(--muted)}
+.d-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+.detail-desc{font-size:15px;color:var(--muted2);line-height:1.75;margin-bottom:28px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.info-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.info-icon{font-size:20px;margin-bottom:6px}
+.info-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.info-val{font-size:14px;font-weight:700;color:var(--text)}
+.spk-list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.spk-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+.spk-av{width:42px;height:42px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.spk-name{font-size:14px;font-weight:700;color:var(--text)}
+.spk-role{font-size:11px;color:var(--muted)}
+.agenda{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.ag-item{display:flex;gap:14px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+.ag-time{font-size:11px;font-weight:700;color:var(--cyan);white-space:nowrap;min-width:62px;padding-top:1px}
+.ag-title{font-size:13px;font-weight:700;color:var(--text)}
+.ag-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.etag{
+  padding:5px 12px;border-radius:7px;
+  background:var(--bg2);border:1px solid var(--border);
+  font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.etag:hover{border-color:var(--cyan);color:var(--cyan)}
+/* Sidebar */
+.dsb{display:flex;flex-direction:column;gap:14px;position:sticky;top:76px}
+.dsb-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px}
+.dsb-rsvp{
+  width:100%;padding:14px;background:var(--lime);border:none;
+  border-radius:var(--r);color:#080810;font-size:14px;font-weight:800;
+  cursor:pointer;transition:all .18s;margin-bottom:10px;
+}
+.dsb-rsvp:hover{background:#CCFF33;transform:translateY(-1px)}
+.dsb-rsvp.going{background:var(--mint);color:#080810}
+.dsb-share{
+  width:100%;padding:10px;border:1px solid var(--border2);border-radius:var(--r);
+  background:transparent;color:var(--muted2);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.dsb-share:hover{border-color:var(--violet);color:var(--violet)}
+.att-bar-bg{background:var(--bg2);border-radius:999px;height:5px;overflow:hidden;margin:10px 0 6px}
+.att-bar-fill{height:100%;border-radius:999px;transition:width 1s ease;background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.sim-item{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border);cursor:pointer;transition:opacity .15s}
+.sim-item:hover{opacity:.7}
+.sim-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--bg2)}
+.sim-title{font-size:12px;font-weight:700;line-height:1.3;color:var(--text)}
+.sim-date{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ══ PROFILE ══ */
+.profile-top{background:var(--bg1);border-bottom:1px solid var(--border);padding:36px 32px}
+.profile-header{display:flex;align-items:flex-start;gap:24px;max-width:820px}
+.profile-av{
+  width:84px;height:84px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--coral),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:36px;color:#fff;letter-spacing:1px;
+}
+.profile-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--text);margin-bottom:5px}
+.profile-bio{font-size:14px;color:var(--muted2);margin-bottom:16px;line-height:1.6;max-width:440px}
+.profile-stats{display:flex;gap:24px;margin-bottom:18px}
+.pstat-n{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text);letter-spacing:1px}
+.pstat-l{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lvl-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;
+  background:rgba(255,208,0,.08);border:1px solid rgba(255,208,0,.2);
+  color:var(--gold);font-size:11px;font-weight:700;
+}
+.prof-tabs{
+  display:flex;border-bottom:1px solid var(--border);
+  padding:0 32px;background:var(--bg1);
+}
+.prof-tab{
+  padding:12px 20px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:none;
+  color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .18s;
+}
+.prof-tab:hover{color:var(--text)}
+.prof-tab.active{color:var(--lime);border-bottom-color:var(--lime)}
+.prof-content{padding:36px 32px;max-width:960px;margin:0 auto}
+
+/* ══ NOTIF PANEL ══ */
+.notif-panel{
+  position:fixed;top:70px;right:32px;width:320px;
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);
+  z-index:300;box-shadow:0 16px 48px rgba(0,0,0,.6);display:none;
+}
+.notif-panel.open{display:block;animation:dropIn .18s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.np-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.np-title{font-size:14px;font-weight:700;color:var(--text)}
+.np-clr{font-size:12px;font-weight:700;color:var(--coral);cursor:pointer}
+.np-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.np-item:hover{background:var(--card2)}
+.np-item:last-child{border-bottom:none}
+.np-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);flex-shrink:0;margin-top:5px}
+.np-dot.read{background:var(--border)}
+.np-text{font-size:12px;color:var(--muted2);line-height:1.5}
+.np-text b{color:var(--text)}
+.np-time{font-size:10px;color:var(--muted);margin-top:3px;font-weight:500}
+
+/* ══ MODAL ══ */
+#modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:400;display:flex;align-items:center;justify-content:center}
+#modal-ov.hidden{display:none}
+.modal-box{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);
+  padding:36px;max-width:460px;width:92%;position:relative;overflow:hidden;
+}
+.modal-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--lime),var(--cyan),var(--violet));
+}
+.m-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--text);margin-bottom:8px}
+.m-sub{font-size:14px;color:var(--muted2);margin-bottom:24px;line-height:1.6}
+.ob-steps{display:flex;gap:5px;margin-bottom:22px}
+.ob-step{height:3px;flex:1;border-radius:2px;background:var(--border);transition:background .25s}
+.ob-step.active{background:var(--lime)}
+.ob-step.done{background:var(--mint)}
+.ob-icon{font-size:40px;margin-bottom:14px}
+.ob-btn{
+  width:100%;padding:13px;background:var(--lime);border:none;border-radius:var(--r);
+  color:#080810;font-size:14px;font-weight:800;cursor:pointer;transition:all .18s;margin-bottom:10px;
+}
+.ob-btn:hover{background:#CCFF33}
+.ob-skip{width:100%;padding:8px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer}
+.ob-skip:hover{color:var(--text)}
+.vibe-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.vibe-btn{
+  padding:12px;border-radius:var(--r);border:1.5px solid var(--border);
+  background:var(--bg2);color:var(--muted2);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .18s;text-align:center;
+}
+.vibe-btn:hover,.vibe-btn.sel{border-color:var(--lime);background:rgba(170,255,0,.08);color:var(--lime)}
+.ob-input{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-size:14px;color:var(--text);background:var(--bg2);outline:none;
+  margin-bottom:12px;transition:border-color .18s;
+}
+.ob-input:focus{border-color:var(--cyan)}
+.ob-prev{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;margin-bottom:20px;border-left:3px solid var(--lime)}
+.ob-prev-t{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.ob-prev-s{font-size:11px;color:var(--muted)}
+.fm-row{margin-bottom:18px}
+.fm-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:9px}
+.fm-opts{display:flex;gap:7px;flex-wrap:wrap}
+.fm-opt{
+  padding:6px 13px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg2);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s;
+}
+.fm-opt.sel{background:rgba(176,110,255,.12);border-color:var(--violet);color:var(--violet)}
+.post-input{
+  width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-size:14px;color:var(--text);background:var(--bg2);outline:none;
+  margin-bottom:10px;transition:border-color .18s;font-family:inherit;
+}
+.post-input:focus{border-color:var(--cyan)}
+.post-ta{resize:vertical;min-height:80px}
+
+/* ══ TOASTS ══ */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column-reverse;gap:8px}
+.toast{
+  background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:13px 16px;min-width:255px;max-width:310px;
+  display:flex;gap:10px;align-items:flex-start;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);animation:tIn .25s ease;
+}
+.toast::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+@keyframes tIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.toast.t-out{animation:tOut .25s ease forwards}
+@keyframes tOut{to{opacity:0;transform:translateY(10px)}}
+.t-ico{font-size:16px;flex-shrink:0}
+.t-body{flex:1}
+.t-title{font-size:12px;font-weight:700;color:var(--text)}
+.t-msg{font-size:11px;color:var(--muted);margin-top:1px}
+.t-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0;line-height:1;flex-shrink:0}
+
+/* ══ FOOTER ══ */
+footer{
+  background:var(--bg1);border-top:1px solid var(--border);
+  padding:48px 32px 32px;margin-top:32px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;display:block;margin-bottom:12px;background:linear-gradient(90deg,var(--lime),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.f-desc{font-size:13px;color:var(--muted);line-height:1.65;max-width:240px}
+.f-col h5{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.f-col a{display:block;font-size:13px;color:var(--muted2);margin-bottom:9px;cursor:pointer;transition:color .15s}
+.f-col a:hover{color:var(--lime)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:20px;max-width:1200px;margin:0 auto}
+.f-copy{font-size:12px;color:var(--muted)}
+.f-soc{display:flex;gap:7px}
+.soc{width:34px;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s}
+.soc:hover{border-color:var(--violet);color:var(--violet)}
+
+/* ══ EMPTY STATES ══ */
+.empty{text-align:center;padding:64px 20px}
+.empty-icon{font-size:48px;margin-bottom:16px}
+.empty-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--text);margin-bottom:8px}
+.empty-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+
+/* ══ ACTIVE CHIPS ══ */
+.a-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;
+  background:rgba(176,110,255,.1);border:1px solid rgba(176,110,255,.25);
+  color:var(--violet);font-size:11px;font-weight:700;cursor:pointer;
+}
+.a-chip span{opacity:.6;font-size:13px;margin-left:2px}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:880px){
+  #nav{padding:0 16px}
+  .nav-links-wrap{display:none}
+  .hero{grid-template-columns:1fr;padding:36px 20px}
+  .hero-cards{display:none}
+  .section,.search-section,.profile-top,.prof-content{padding-left:16px;padding-right:16px}
+  .loc-grid{grid-template-columns:repeat(2,1fr)}
+  .featured{grid-template-columns:1fr}
+  .feat-side{border-left:none;border-top:1px solid var(--border)}
+  .detail-layout{grid-template-columns:1fr}
+  .dsb{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Panels/Overlays -->
+<div class="notif-panel" id="notifPanel">
+  <div class="np-hd"><span class="np-title">Notifications</span><span class="np-clr" onclick="clearNotifs()">Clear all</span></div>
+  <div id="notif-list"></div>
+</div>
+
+<div id="modal-ov" class="hidden">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<div id="toasts"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <span class="logo" onclick="go('home')">ACE</span>
+  <div class="nav-links-wrap" style="display:contents">
+    <button class="nav-link active" id="nl-home" onclick="go('home')">Discover</button>
+    <button class="nav-link" id="nl-search" onclick="go('search','')">Events</button>
+    <button class="nav-link" id="nl-saved" onclick="go('saved')">Saved</button>
+    <button class="nav-link" id="nl-profile" onclick="go('profile')">Profile</button>
+  </div>
+  <div class="nav-right">
+    <div class="icon-btn" onclick="toggleNotif()" id="notif-btn">
+      🔔<div class="notif-dot" id="notif-badge"></div>
+    </div>
+    <div class="avatar-btn" onclick="go('profile')">A</div>
+    <button class="btn-primary" onclick="showPost()">+ Post Event</button>
+  </div>
+</nav>
+
+<!-- ═══ PAGE: HOME ═══ -->
+<div class="page active" id="page-home">
+
+  <!-- Ticker -->
+  <div class="ticker"><div class="ticker-track" id="ticker-track"></div></div>
+
+  <!-- Hero -->
+  <div class="hero-wrap">
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow"><span class="live-ring"></span>&nbsp;<span id="live-ct">2,847</span> events live right now</div>
+        <h1>FIND<br><span class="h-coral">YOUR</span><br><span class="h-lime">MOMENT.</span></h1>
+        <p>Career fairs, hackathons, workshops & all the events that shape your college story — all in one place.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="document.getElementById('sa').scrollIntoView({behavior:'smooth'})">Explore Events →</button>
+          <button class="btn-ghost" onclick="go('profile')">My Profile</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><div class="hs-n" data-target="2847">0</div><div class="hs-l">Events Live</div></div>
+          <div class="hs"><div class="hs-n" data-target="214">0</div><div class="hs-l">Universities</div></div>
+          <div class="hs"><div class="hs-n" data-target="96" data-sfx="%">0</div><div class="hs-l">Free Events</div></div>
+        </div>
+      </div>
+      <div class="hero-cards" id="hero-cards"></div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-section" id="sa">
+    <div class="search-inner">
+      <div class="search-box">
+        <span class="si">🔍</span>
+        <input type="text" id="main-q" placeholder="Search events, topics, universities..." onkeydown="if(event.key==='Enter')doSearch()">
+        <div class="sdiv"></div>
+        <button class="btn-ghost" onclick="showFilters()" style="border:none;color:var(--muted);padding:7px 14px">⚙ Filters</button>
+        <button class="search-go" onclick="doSearch()">Search</button>
+      </div>
+      <div class="pill-row" id="home-pills"></div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="section">
+    <div class="section-head"><div class="section-title"><span style="color:var(--gold)">★</span> FEATURED EVENT</div></div>
+    <div id="feat-slot"></div>
+
+    <div class="tabs" id="home-tabs">
+      <button class="tab active" onclick="switchTab('recommended',this)">For You</button>
+      <button class="tab" onclick="switchTab('trending',this)">🔥 Trending</button>
+      <button class="tab" onclick="switchTab('upcoming',this)">📅 Upcoming</button>
+      <button class="tab" onclick="switchTab('virtual',this)">🌍 Virtual</button>
+      <button class="tab" onclick="switchTab('free',this)">✓ Free</button>
+    </div>
+    <div class="section-head" style="margin-bottom:18px">
+      <div class="section-title" id="tab-lbl">EVENTS <span style="color:var(--lime)">FOR YOU</span></div>
+      <span class="see-all" onclick="go('search','')">View all →</span>
+    </div>
+    <div class="ev-grid" id="home-grid"></div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- XP -->
+  <div class="section">
+    <div class="section-head"><div class="section-title">YOUR <span style="color:var(--gold)">PROGRESS</span></div></div>
+    <div class="xp-card">
+      <div>
+        <div class="xp-top"><span class="xp-badge-lbl">⭐ Level 4</span><div class="xp-title">EVENT EXPLORER</div></div>
+        <div class="xp-sub">Attend 2 more events to reach Level 5 and unlock Early Access perks!</div>
+        <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+        <div class="xp-info"><span>650 XP earned</span><span>1000 XP for Level 5</span></div>
+      </div>
+      <div class="badges-row" id="badges-row"></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- Locations -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">POPULAR <span style="color:var(--cyan)">CAMPUSES</span></div>
+      <span class="see-all" onclick="toast('📍','Map View','Campus map coming soon!')">View map →</span>
+    </div>
+    <div class="loc-grid" id="loc-grid"></div>
+  </div>
+
+</div>
+
+<!-- ═══ PAGE: SEARCH ═══ -->
+<div class="page" id="page-search">
+  <div style="background:var(--bg1);border-bottom:1px solid var(--border);padding:20px 32px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="search-box" style="margin-bottom:14px">
+        <span class="si">🔍</span>
+        <input type="text" id="search-q" placeholder="Search events..." onkeydown="if(event.key==='Enter')doPageSearch()">
+        <div class="sdiv"></div>
+        <button class="btn-ghost" onclick="showFilters()" style="border:none;color:var(--muted);padding:7px 14px">⚙ Filters</button>
+        <button class="search-go" onclick="doPageSearch()">Search</button>
+      </div>
+      <div id="search-pills" class="pill-row" style="margin-top:0"></div>
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div id="results-meta" style="font-size:14px;color:var(--muted2);font-weight:500"></div>
+        <div id="active-chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="ev-grid" id="search-grid"></div>
+    <div class="empty" id="search-empty" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">NO EVENTS FOUND</div>
+      <div class="empty-sub">Try different keywords or clear filters</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: SAVED ═══ -->
+<div class="page" id="page-saved">
+  <div class="section">
+    <div class="section-head"><div class="section-title">SAVED <span style="color:var(--coral)">EVENTS</span></div></div>
+    <div class="ev-grid" id="saved-grid"></div>
+    <div class="empty" id="saved-empty" style="display:none">
+      <div class="empty-icon">❤️</div>
+      <div class="empty-title">NOTHING SAVED YET</div>
+      <div class="empty-sub">Tap ♡ on any event card to save it here</div>
+      <button class="btn-primary" onclick="go('home')">Discover Events</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: DETAIL ═══ -->
+<div class="page" id="page-detail">
+  <div class="section" id="detail-content"></div>
+</div>
+
+<!-- ═══ PAGE: PROFILE ═══ -->
+<div class="page" id="page-profile">
+  <div class="profile-top">
+    <div class="profile-header">
+      <div class="profile-av">AC</div>
+      <div>
+        <div class="profile-name">ALEX CHEN</div>
+        <div class="profile-bio">Computer Science @ MIT · Building things, meeting people · Open to Summer 2025 internships 🚀</div>
+        <div class="profile-stats">
+          <div><div class="pstat-n" id="ps-ev">12</div><div class="pstat-l">Events</div></div>
+          <div><div class="pstat-n" id="ps-xp">650</div><div class="pstat-l">XP</div></div>
+          <div><div class="pstat-n">3</div><div class="pstat-l">Badges</div></div>
+          <div><div class="pstat-n" id="ps-sv">0</div><div class="pstat-l">Saved</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="lvl-badge">⭐ Level 4 Explorer</div>
+          <button class="btn-ghost" onclick="toast('✏️','Edit Profile','Editor coming soon!')">Edit Profile</button>
+          <button class="btn-ghost" onclick="toast('🔗','Copied!','Profile link copied to clipboard')">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="prof-tabs">
+    <button class="prof-tab active" onclick="switchProf('rsvps',this)">RSVPs</button>
+    <button class="prof-tab" onclick="switchProf('saved2',this)">Saved</button>
+    <button class="prof-tab" onclick="switchProf('badges',this)">Badges</button>
+    <button class="prof-tab" onclick="switchProf('interests',this)">Interests</button>
+  </div>
+  <div class="prof-content" id="prof-content"></div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="f-logo">AllCollegeEvent</span>
+      <div class="f-desc">Your campus event universe — discover, connect, and make every moment count.</div>
+    </div>
+    <div class="f-col">
+      <h5>Discover</h5>
+      <a onclick="go('search','career')">Career Events</a>
+      <a onclick="go('search','hackathon')">Hackathons</a>
+      <a onclick="go('search','workshop')">Workshops</a>
+      <a onclick="go('search','virtual')">Virtual</a>
+    </div>
+    <div class="f-col">
+      <h5>Platform</h5>
+      <a onclick="showPost()">Post an Event</a>
+      <a onclick="toast('🏫','Universities','uni@ace.com')">For Universities</a>
+      <a onclick="toast('📊','Analytics','Q2 2025')">Analytics</a>
+      <a onclick="toast('🔌','API','api.allcollegeevent.com')">API Access</a>
+    </div>
+    <div class="f-col">
+      <h5>Company</h5>
+      <a onclick="toast('ℹ️','About','Connecting students with opportunity')">About</a>
+      <a onclick="toast('📝','Blog','Launching soon!')">Blog</a>
+      <a onclick="toast('💼','Careers','We\'re hiring!')">Careers</a>
+      <a onclick="toast('📧','Contact','hello@allcollegeevent.com')">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 AllCollegeEvent.com</div>
+    <div class="f-soc">
+      <button class="soc" onclick="toast('𝕏','Twitter','@AllCollegeEvent')">𝕏</button>
+      <button class="soc" onclick="toast('💼','LinkedIn','Connect with us')">in</button>
+      <button class="soc" onclick="toast('📸','Instagram','@ace.events')">◎</button>
+      <button class="soc" onclick="toast('💬','Discord','discord.gg/ace')">⊕</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+const EVENTS = [
+  {id:1,title:"Google Summer Internship Info Session",org:"Google Recruiting",orgIco:"🔵",
+   chips:[{c:"ch-lime",l:"Career"},{c:"ch-gold",l:"Big Tech"}],
+   date:"Tomorrow · Mar 5",time:"3:00 PM EST",mode:"Virtual · Zoom",loc:"Online",
+   badge:{c:"b-hot",l:"🔥 Trending"},ico:"🚀",
+   bg:"linear-gradient(135deg,#0d1a06,#1a3a0a)",
+   atts:847,cap:1500,free:true,virtual:true,cat:"career",
+   desc:"Join Google's recruiting team for an in-depth look at summer internship opportunities across Search, YouTube, Cloud, Android, and more. Current Googlers will share their journeys, and you'll get live Q&A with engineers, PMs, and recruiters.",
+   speakers:[{n:"Sarah Kim",r:"Senior SWE, Google Search",i:"👩‍💻"},{n:"James Park",r:"PM, Google Cloud",i:"👨‍💼"},{n:"Maria Lopez",r:"University Recruiter",i:"👩‍🎓"}],
+   agenda:[{t:"3:00 PM",ti:"Welcome & Intro",s:"Overview of Google's programs"},{t:"3:20 PM",ti:"Life at Google",s:"Panel with current interns"},{t:"3:50 PM",ti:"Resume Workshop",s:"Tips from recruiting"},{t:"4:20 PM",ti:"Live Q&A",s:"Ask anything"},{t:"4:50 PM",ti:"Networking",s:"1:1 breakout rooms"}],
+   tags:["internship","big tech","software","career","virtual","free"]},
+
+  {id:2,title:"HackMIT 2025 — 36-Hour Hackathon",org:"MIT Hackathon Club",orgIco:"⚡",
+   chips:[{c:"ch-cyan",l:"Tech"},{c:"ch-gold",l:"$25K Prizes"}],
+   date:"Mar 15–16",time:"9:00 AM – 9:00 PM",mode:"MIT Campus, Cambridge MA",loc:"Cambridge, MA",
+   badge:{c:"b-live",l:"🔴 Reg Open"},ico:"💻",
+   bg:"linear-gradient(135deg,#00101a,#00253a)",
+   atts:1240,cap:1500,free:true,virtual:false,cat:"tech",
+   desc:"The iconic HackMIT returns. 36 hours, 1,500 hackers, $25,000 in prizes across 8 tracks: AI/ML, Web3, Climate Tech, Healthcare, and more. Mentors from top companies, free food, and a legendary after-party.",
+   speakers:[{n:"Dr. Ananya Krishnan",r:"MIT CSAIL, AI Track Lead",i:"👩‍🔬"},{n:"Marcus Webb",r:"a16z Partner, Pitch Judge",i:"💰"},{n:"Priya Sharma",r:"Meta Engineering Lead",i:"👩‍💻"}],
+   agenda:[{t:"9:00 AM",ti:"Opening Ceremony",s:"Keynote + track reveals"},{t:"10:00 AM",ti:"Hacking Begins!",s:"36 hours start"},{t:"8:00 PM",ti:"Mentor Sessions",s:"Book 1:1s"},{t:"Day 2",ti:"Submissions",s:"Demos locked"},{t:"10:00 AM",ti:"Judging & Demos",s:"Show your build"},{t:"3:00 PM",ti:"Awards",s:"$25K+ in prizes"}],
+   tags:["hackathon","AI","tech","competition","MIT","prizes","in-person"]},
+
+  {id:3,title:"Adobe Creative Careers Panel",org:"Adobe University",orgIco:"🎨",
+   chips:[{c:"ch-pink",l:"Arts"},{c:"ch-lime",l:"Career"}],
+   date:"Mar 12",time:"6:00 PM PST",mode:"Virtual + Live Q&A",loc:"Online",
+   badge:{c:"b-virt",l:"🌍 Virtual"},ico:"🎨",
+   bg:"linear-gradient(135deg,#1a0014,#3a0028)",
+   atts:312,cap:500,free:true,virtual:true,cat:"arts",
+   desc:"A candid conversation with Adobe creatives — UX designers, motion artists, and brand strategists. Learn to turn your passion for design into a thriving career. Portfolio reviews available post-panel.",
+   speakers:[{n:"Zoe Chen",r:"Senior UX Designer, Adobe",i:"🎨"},{n:"Leo Martinez",r:"Motion Designer",i:"🎬"},{n:"Aisha Williams",r:"Brand Strategist",i:"✨"}],
+   agenda:[{t:"6:00 PM",ti:"Intro & Welcome",s:"Meet the panelists"},{t:"6:15 PM",ti:"Career Journeys",s:"How they got to Adobe"},{t:"6:45 PM",ti:"Portfolio Reviews",s:"Live critique"},{t:"7:15 PM",ti:"Q&A",s:"Open floor"},{t:"7:45 PM",ti:"Networking",s:"Chat directly with panelists"}],
+   tags:["design","UX","career","virtual","arts","portfolio","creative"]},
+
+  {id:4,title:"VC Networking Night — NYC",org:"Founders Network NYC",orgIco:"💡",
+   chips:[{c:"ch-violet",l:"Networking"},{c:"ch-gold",l:"Startups"}],
+   date:"Mar 18",time:"7:00 PM",mode:"The Wing, Manhattan",loc:"New York, NY",
+   badge:{c:"b-hot",l:"⚡ Hot"},ico:"🤝",
+   bg:"linear-gradient(135deg,#0a0018,#1a0040)",
+   atts:203,cap:300,free:false,virtual:false,cat:"networking",
+   desc:"Exclusive networking night connecting college students with top NYC VCs and founders. Dinner & drinks included. Pre-register with your startup idea to get matched with the right mentors.",
+   speakers:[{n:"Nina Patel",r:"Partner, Sequoia Capital",i:"💰"},{n:"David Kim",r:"Founder & CEO, Ramp",i:"🚀"},{n:"Claire Zhou",r:"Associate, a16z",i:"📈"}],
+   agenda:[{t:"7:00 PM",ti:"Welcome Reception",s:"Cocktails & intros"},{t:"7:30 PM",ti:"Investor Panels",s:"Fireside chats"},{t:"8:15 PM",ti:"Student Pitches",s:"3-min pitches"},{t:"8:45 PM",ti:"Open Networking",s:"1:1 matchmaking"},{t:"10:00 PM",ti:"After-party",s:"Continue the convos"}],
+   tags:["networking","VC","startups","entrepreneurship","NYC","in-person"]},
+
+  {id:5,title:"NASA Space Tech Competition",org:"NASA Education",orgIco:"🛸",
+   chips:[{c:"ch-cyan",l:"STEM"},{c:"ch-violet",l:"Competition"}],
+   date:"Mar 25",time:"All Day",mode:"NASA JSC + Virtual",loc:"Houston, TX",
+   badge:{c:"b-new",l:"✦ New"},ico:"🚀",
+   bg:"linear-gradient(135deg,#000a18,#001030)",
+   atts:589,cap:1000,free:true,virtual:true,cat:"tech",
+   desc:"Design tomorrow's spacecraft. This nationwide competition challenges teams to solve real NASA engineering problems across propulsion, habitat design, and lunar operations. $50,000 in scholarships.",
+   speakers:[{n:"Dr. Tanya Rodriguez",r:"NASA Systems Engineer",i:"🛸"},{n:"Col. James Porter (Ret.)",r:"Former ISS Commander",i:"👨‍🚀"},{n:"Dr. Lisa Park",r:"Aerospace, MIT",i:"🔭"}],
+   agenda:[{t:"8:00 AM",ti:"Team Check-in",s:"Registration"},{t:"9:00 AM",ti:"Keynote",s:"Artemis program overview"},{t:"10:00 AM",ti:"Challenge Briefing",s:"Problem statements revealed"},{t:"2:00 PM",ti:"Presentations",s:"Team pitches"},{t:"5:00 PM",ti:"Awards",s:"Scholarships & recognition"}],
+   tags:["NASA","STEM","space","competition","scholarship","hybrid","engineering"]},
+
+  {id:6,title:"Campus Wellness & Mindfulness Fair",org:"Campus Health Alliance",orgIco:"🌿",
+   chips:[{c:"ch-mint",l:"Wellness"}],
+   date:"Mar 10",time:"12:00 – 4:00 PM",mode:"Boston University, Questrom",loc:"Boston, MA",
+   badge:{c:"b-free",l:"✓ Free"},ico:"🌱",
+   bg:"linear-gradient(135deg,#001209,#00261a)",
+   atts:145,cap:400,free:true,virtual:false,cat:"wellness",
+   desc:"A whole-person wellness experience: guided meditation, stress management, fitness demos, and mental health resources. Free snacks, massages, and wellness goody bags for all attendees.",
+   speakers:[{n:"Dr. Rachel Green",r:"Licensed Therapist, BU Counseling",i:"🧠"},{n:"Marcus Johnson",r:"Certified Yoga Instructor",i:"🧘"},{n:"Dr. Priya Kumar",r:"Nutritionist & Wellness Coach",i:"🥗"}],
+   agenda:[{t:"12:00 PM",ti:"Welcome & Setup",s:"Browse vendor booths"},{t:"12:30 PM",ti:"Group Meditation",s:"15-min guided session"},{t:"1:00 PM",ti:"Mental Health Panel",s:"Breaking stigmas"},{t:"2:00 PM",ti:"Yoga Demo",s:"Beginner-friendly"},{t:"3:00 PM",ti:"Nutrition Workshop",s:"Eating well on a budget"}],
+   tags:["wellness","meditation","mental health","free","in-person","Boston"]},
+
+  {id:7,title:"Women in Tech Leadership Summit",org:"WiT Coalition",orgIco:"👩‍💻",
+   chips:[{c:"ch-pink",l:"Leadership"},{c:"ch-violet",l:"Networking"}],
+   date:"Mar 22",time:"10:00 AM EST",mode:"Stanford + Virtual",loc:"Stanford, CA + Online",
+   badge:{c:"b-virt",l:"🌍 Hybrid"},ico:"👩‍💻",
+   bg:"linear-gradient(135deg,#140020,#280040)",
+   atts:678,cap:1000,free:true,virtual:true,cat:"networking",
+   desc:"A transformative summit for women in technology. Hear from trailblazers at Google, Apple, Netflix, and startups. Mentorship matching, portfolio reviews, and a scholarship opportunity included.",
+   speakers:[{n:"Sunita Patel",r:"VP Engineering, Netflix",i:"👩‍💼"},{n:"Grace Liu",r:"Co-founder, Scale AI",i:"🤖"},{n:"Dr. Mei Zhang",r:"Stanford CS Professor",i:"📚"}],
+   agenda:[{t:"10:00 AM",ti:"Opening Keynote",s:"Future of women in tech"},{t:"11:00 AM",ti:"Panel Discussion",s:"Breaking barriers"},{t:"12:00 PM",ti:"Lunch",s:"Networking & mentorship"},{t:"1:00 PM",ti:"Negotiation Workshop",s:"Know your worth"},{t:"4:00 PM",ti:"Closing & Networking",s:"Connect with speakers"}],
+   tags:["women in tech","leadership","networking","virtual","scholarship","Stanford"]},
+
+  {id:8,title:"Harvard Business Case Competition",org:"Harvard Business Club",orgIco:"🏆",
+   chips:[{c:"ch-gold",l:"Competition"},{c:"ch-orange",l:"Business"}],
+   date:"Apr 2–4",time:"Multi-day",mode:"Harvard Business School",loc:"Boston, MA",
+   badge:{c:"b-live",l:"🔴 Reg Open"},ico:"🏆",
+   bg:"linear-gradient(135deg,#1a0800,#3a1400)",
+   atts:420,cap:500,free:false,virtual:false,cat:"career",
+   desc:"Teams from 80+ universities compete to solve a real Fortune 500 business challenge in 48 hours. $10,000 prize pool with internship opportunities for top teams.",
+   speakers:[{n:"Prof. Michael Stone",r:"HBS Strategy Professor",i:"📊"},{n:"Jennifer Walsh",r:"CFO, Moderna",i:"💊"},{n:"Robert Chen",r:"Partner, McKinsey",i:"📈"}],
+   agenda:[{t:"Apr 2",ti:"Team Registration",s:"Meet your competition"},{t:"10:00 AM",ti:"Case Reveal",s:"48-hour clock starts"},{t:"Apr 3",ti:"Optional Workshops",s:"Consulting, Financial Modeling"},{t:"Apr 4 9:00",ti:"Submissions",s:"Decks locked"},{t:"6:00 PM",ti:"Awards Gala",s:"$10K prize + networking dinner"}],
+   tags:["business","case competition","Harvard","consulting","strategy","prizes"]},
+
+  {id:9,title:"Climate Tech Startup Pitch Day",org:"GreenFuture Labs",orgIco:"🌍",
+   chips:[{c:"ch-mint",l:"Startups"},{c:"ch-mint",l:"Climate"}],
+   date:"Mar 28",time:"2:00 PM",mode:"Virtual Pitch Stage",loc:"Online",
+   badge:{c:"b-free",l:"✓ Free"},ico:"🌍",
+   bg:"linear-gradient(135deg,#001208,#002412)",
+   atts:234,cap:800,free:true,virtual:true,cat:"tech",
+   desc:"15 student climate tech startups pitch to impact investors and climate scientists. Audience votes for the People's Choice Award. Great networking for anyone passionate about climate.",
+   speakers:[{n:"Amara Diallo",r:"Impact Investor, Climate Capital",i:"🌱"},{n:"Dr. Carlos Reyes",r:"Climate Scientist, NOAA",i:"🌡️"},{n:"Emma Zhang",r:"Founder, CarbonTrace",i:"♻️"}],
+   agenda:[{t:"2:00 PM",ti:"Welcome",s:"State of climate tech 2025"},{t:"2:30 PM",ti:"Startup Pitches",s:"15 × 5 minutes"},{t:"4:45 PM",ti:"Investor Panel",s:"Feedback & Q&A"},{t:"5:30 PM",ti:"Award & Networking",s:"Virtual mixer"}],
+   tags:["climate","startups","pitch","virtual","free","sustainability"]},
+
+  {id:10,title:"MIT AI & Machine Learning Workshop",org:"MIT AI Club",orgIco:"🤖",
+   chips:[{c:"ch-cyan",l:"Tech"},{c:"ch-violet",l:"Workshop"}],
+   date:"Every Saturday · Mar–Apr",time:"11:00 AM – 2:00 PM",mode:"MIT Media Lab",loc:"Cambridge, MA",
+   badge:{c:"b-new",l:"✦ Series"},ico:"🤖",
+   bg:"linear-gradient(135deg,#000c1a,#001838)",
+   atts:156,cap:200,free:true,virtual:false,cat:"tech",
+   desc:"6-week hands-on ML workshop series. Build image classifiers, NLP models, and RL agents. Free AWS compute credits for all participants. From foundations to deployment.",
+   speakers:[{n:"Dr. Yuki Tanaka",r:"MIT CSAIL Research Scientist",i:"🧠"},{n:"Alex Rivera",r:"ML Engineer, OpenAI",i:"🤖"},{n:"Preethi Nair",r:"PhD Candidate, Deep Learning",i:"📊"}],
+   agenda:[{t:"Week 1",ti:"Python & NumPy",s:"ML foundations"},{t:"Week 2",ti:"Supervised Learning",s:"Linear models & trees"},{t:"Week 3",ti:"Neural Networks",s:"Build your first net"},{t:"Week 4",ti:"Computer Vision",s:"CNNs & image recognition"},{t:"Week 5",ti:"NLP",s:"Transformers & LLMs"},{t:"Week 6",ti:"Final Project Demo",s:"Present your ML project"}],
+   tags:["AI","machine learning","workshop","MIT","free","in-person"]},
+
+  {id:11,title:"Pre-Law Student Conference",org:"LSAC & ABA",orgIco:"⚖️",
+   chips:[{c:"ch-gold",l:"Academic"},{c:"ch-lime",l:"Career"}],
+   date:"Apr 8",time:"9:00 AM",mode:"Georgetown Law, DC",loc:"Washington, D.C.",
+   badge:{c:"b-new",l:"✦ New"},ico:"⚖️",
+   bg:"linear-gradient(135deg,#100800,#221400)",
+   atts:303,cap:600,free:false,virtual:false,cat:"career",
+   desc:"For undergrads considering law school. LSAT prep, panels with lawyers across practice areas, and 1:1 advising with admissions officers from top 20 law schools.",
+   speakers:[{n:"Justice Maria Santos",r:"DC Circuit Court Judge",i:"👩‍⚖️"},{n:"Prof. William Davis",r:"Georgetown Law Dean",i:"📚"},{n:"Keiko Yamamoto",r:"BigLaw Partner, Skadden",i:"💼"}],
+   agenda:[{t:"9:00 AM",ti:"Registration",s:"Breakfast & networking"},{t:"10:00 AM",ti:"Keynote: Future of Law",s:"AI, policy & practice"},{t:"11:00 AM",ti:"LSAT Strategy",s:"Tips from 175+ scorers"},{t:"2:30 PM",ti:"Law School Fair",s:"Meet 25+ admissions teams"}],
+   tags:["pre-law","LSAT","law school","career","D.C.","in-person"]},
+
+  {id:12,title:"National Debate Regional Qualifier",org:"NPDA Collegiate Debate",orgIco:"🎙️",
+   chips:[{c:"ch-violet",l:"Competition"},{c:"ch-gold",l:"Academic"}],
+   date:"Mar 29–30",time:"8:00 AM",mode:"Northwestern University",loc:"Evanston, IL",
+   badge:{c:"b-live",l:"🔴 Reg Open"},ico:"🎙️",
+   bg:"linear-gradient(135deg,#0c0018,#180030)",
+   atts:189,cap:300,free:false,virtual:false,cat:"academic",
+   desc:"Regional qualifier for the National Parliamentary Debate Championships. Open to all undergraduates. Full-ride scholarships for winners. Prelims Saturday, elimination rounds Sunday.",
+   speakers:[{n:"Prof. Andrea Santos",r:"Northwestern Debate Coach",i:"🎙️"},{n:"Marcus Blake",r:"2x National Champion",i:"🏆"},{n:"Dr. Sophia Lee",r:"Rhetoric Professor",i:"📢"}],
+   agenda:[{t:"8:00 AM",ti:"Registration",s:"Bracket draws"},{t:"9:00 AM",ti:"Prelim Rounds 1–3",s:"Round-robin"},{t:"2:00 PM",ti:"Prelim Rounds 4–6",s:"Final prelims"},{t:"Day 2",ti:"Elimination Rounds",s:"Octos through semis"},{t:"4:00 PM",ti:"Championship Final",s:"Broadcast live"}],
+   tags:["debate","competition","academic","Northwestern","scholarship","in-person"]}
+];
+
+const LOCS=[
+  {name:"MIT",ico:"🏛️",ct:"48 events"},{name:"Stanford",ico:"🌉",ct:"62 events"},
+  {name:"NYU",ico:"🗽",ct:"91 events"},{name:"UCLA",ico:"🌴",ct:"55 events"},
+  {name:"Harvard",ico:"📚",ct:"44 events"},{name:"Berkeley",ico:"🐻",ct:"77 events"},
+  {name:"Cornell",ico:"🌲",ct:"38 events"},{name:"UPenn",ico:"🔵",ct:"41 events"},
+];
+const BADGES=[
+  {e:"🎓",l:"First Event",lk:false},{e:"🚀",l:"Networker",lk:false},
+  {e:"⚡",l:"Hacker",lk:false},{e:"🏆",l:"Champion",lk:true},
+  {e:"💎",l:"Elite",lk:true},{e:"🌟",l:"Legend",lk:true},
+];
+const NOTIFS=[
+  {txt:"<b>Google Info Session</b> starts in 24 hours. RSVP confirmed.",t:"2 hrs ago",r:false},
+  {txt:"<b>HackMIT 2025</b> — Only 260 spots left!",t:"5 hrs ago",r:false},
+  {txt:"New matches: <b>AI Workshop</b>, <b>Climate Pitch Day</b>",t:"1 day ago",r:false},
+  {txt:"You earned the <b>🚀 Networker</b> badge!",t:"2 days ago",r:true},
+  {txt:"<b>Women in Tech Summit</b> added 3 new speakers.",t:"3 days ago",r:true},
+];
+const TICKERS=[
+  "🔥 AI Career Summit — 3,200 RSVPs","⚡ HackMIT 2025 — Open Now",
+  "🎨 Adobe Panel — Tonight 6PM","🤝 VC Networking NYC — 5 spots","🏆 Harvard Case — $10K Prize",
+  "🌍 Climate Pitch — Free","👩‍💻 Women in Tech — 678 Going","🚀 NASA — $50K Scholarships",
+  "🤖 MIT AI Workshop — Saturday","⚖️ Pre-Law DC — April 8",
+];
+
+/* ═══ STATE ═══ */
+const S={
+  saved:new Set(JSON.parse(localStorage.getItem('ace2-saved')||'[]').map(Number)),
+  rsvps:new Set(JSON.parse(localStorage.getItem('ace2-rsvps')||'[]').map(Number)),
+  tab:'recommended',profTab:'rsvps',
+  filters:{virt:false,free:false,cat:''},
+  q:'',notifOpen:false
+};
+function persist(){
+  localStorage.setItem('ace2-saved',JSON.stringify([...S.saved]));
+  localStorage.setItem('ace2-rsvps',JSON.stringify([...S.rsvps]));
+}
+
+/* ═══ NAV ═══ */
+function go(page,arg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  const nl=document.getElementById('nl-'+page);if(nl)nl.classList.add('active');
+  closeNotif();
+  if(page==='home')renderHome();
+  else if(page==='search')renderSearch(arg!==undefined?arg:S.q);
+  else if(page==='saved')renderSaved();
+  else if(page==='profile')renderProfile();
+  else if(page==='detail')renderDetail(arg);
+}
+
+/* ═══ TOAST ═══ */
+let _tid=0;
+function toast(ico,title,msg){
+  const c=document.getElementById('toasts'),id=_tid++;
+  const d=document.createElement('div');d.className='toast';d.id='t'+id;
+  d.innerHTML=`<div class="t-ico">${ico}</div><div class="t-body"><div class="t-title">${title}</div><div class="t-msg">${msg}</div></div><button class="t-x" onclick="killToast(${id})">×</button>`;
+  c.appendChild(d);setTimeout(()=>killToast(id),4200);
+}
+function killToast(id){const e=document.getElementById('t'+id);if(!e)return;e.classList.add('t-out');setTimeout(()=>e.remove(),250);}
+
+/* ═══ MODAL ═══ */
+function showModal(html){document.getElementById('modal-box').innerHTML=html;document.getElementById('modal-ov').classList.remove('hidden');}
+function closeModal(){document.getElementById('modal-ov').classList.add('hidden');}
+document.getElementById('modal-ov').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ═══ NOTIF ═══ */
+function toggleNotif(){S.notifOpen=!S.notifOpen;document.getElementById('notifPanel').classList.toggle('open',S.notifOpen);renderNotifs();}
+function closeNotif(){S.notifOpen=false;document.getElementById('notifPanel').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#notif-btn')&&!e.target.closest('.notif-panel'))closeNotif();});
+function renderNotifs(){
+  const unread=NOTIFS.filter(n=>!n.r).length;
+  document.getElementById('notif-badge').style.display=unread?'block':'none';
+  document.getElementById('notif-list').innerHTML=NOTIFS.map((n,i)=>`
+    <div class="np-item" onclick="NOTIFS[${i}].r=true;renderNotifs()">
+      <div class="np-dot ${n.r?'read':''}"></div>
+      <div><div class="np-text">${n.txt}</div><div class="np-time">${n.t}</div></div>
+    </div>`).join('');
+}
+function clearNotifs(){NOTIFS.forEach(n=>n.r=true);renderNotifs();toast('✓','Done','All notifications cleared');}
+
+/* ═══ ONBOARDING ═══ */
+function showOb(){
+  if(localStorage.getItem('ace2-ob'))return;
+  renderOb(1);
+}
+function renderOb(s){
+  const steps=[
+    `<div class="ob-steps"><div class="ob-step active"></div><div class="ob-step"></div><div class="ob-step"></div></div>
+     <div class="ob-icon">🎓</div><div class="m-title">WELCOME TO ACE</div>
+     <div class="m-sub">Your campus event universe. Discover, connect & grow. Set up your feed in 30 seconds.</div>
+     <button class="ob-btn" onclick="renderOb(2)">Get Started →</button>
+     <button class="ob-skip" onclick="finishOb()">Skip for now</button>`,
+
+    `<div class="ob-steps"><div class="ob-step done"></div><div class="ob-step active"></div><div class="ob-step"></div></div>
+     <div class="ob-icon">⚡</div><div class="m-title">WHAT'S YOUR VIBE?</div>
+     <div class="m-sub">Pick your interests — we'll personalize your event feed instantly.</div>
+     <div class="vibe-grid">
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">🚀 Career</button>
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">💻 Hackathons</button>
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">🎨 Arts & Design</button>
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">🤝 Networking</button>
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">🏆 Competitions</button>
+       <button class="vibe-btn" onclick="this.classList.toggle('sel')">🌱 Wellness</button>
+     </div>
+     <button class="ob-btn" onclick="renderOb(3)">Continue →</button>`,
+
+    `<div class="ob-steps"><div class="ob-step done"></div><div class="ob-step done"></div><div class="ob-step active"></div></div>
+     <div class="ob-icon">🔔</div><div class="m-title">STAY IN THE LOOP</div>
+     <div class="m-sub">Get alerts for events matching your interests.</div>
+     <div class="ob-prev"><div class="ob-prev-t">🎯 AI Career Fair @ MIT</div><div class="ob-prev-s">Tomorrow · 3PM EST · 847 attending · Free</div></div>
+     <input class="ob-input" type="email" placeholder="your@university.edu">
+     <button class="ob-btn" onclick="finishOb()">LET'S GO →</button>`,
+  ];
+  showModal(steps[s-1]);
+}
+function finishOb(){localStorage.setItem('ace2-ob','1');closeModal();setTimeout(()=>toast('⚡','You\'re in!','Your personalized feed is live.'),400);}
+
+/* ═══ POST EVENT ═══ */
+function showPost(){
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="m-title" style="margin:0">POST AN EVENT</div>
+      <button onclick="closeModal()" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer">×</button>
+    </div>
+    <input class="post-input" placeholder="Event Title *">
+    <input class="post-input" placeholder="Organization / Host *">
+    <input class="post-input" placeholder="Date & Time (e.g. Mar 15, 3:00 PM)">
+    <input class="post-input" placeholder="Location or Zoom link">
+    <textarea class="post-input post-ta" placeholder="Short description..."></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn-ghost" onclick="closeModal()" style="flex:1">Cancel</button>
+      <button class="btn-primary" onclick="closeModal();toast('🎉','Submitted!','Goes live after review in 24hrs')" style="flex:2">Submit for Review</button>
+    </div>`);
+}
+
+/* ═══ FILTERS ═══ */
+function showFilters(){
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="m-title" style="margin:0">FILTER EVENTS</div>
+      <button onclick="closeModal()" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer">×</button>
+    </div>
+    <div class="fm-row">
+      <div class="fm-label">Category</div>
+      <div class="fm-opts" id="fm-cat">
+        ${['All','career','tech','arts','networking','wellness','academic'].map(c=>`<button class="fm-opt ${S.filters.cat===c||(c==='All'&&!S.filters.cat)?'sel':''}" onclick="setFmCat('${c}',this)">${c.charAt(0).toUpperCase()+c.slice(1)}</button>`).join('')}
+      </div>
+    </div>
+    <div class="fm-row">
+      <div class="fm-label">Mode</div>
+      <div class="fm-opts">
+        <button class="fm-opt ${S.filters.virt?'sel':''}" onclick="S.filters.virt=!S.filters.virt;this.classList.toggle('sel')">🌍 Virtual</button>
+        <button class="fm-opt" onclick="S.filters.virt=false">🏫 In-Person</button>
+      </div>
+    </div>
+    <div class="fm-row">
+      <div class="fm-label">Price</div>
+      <div class="fm-opts">
+        <button class="fm-opt ${S.filters.free?'sel':''}" onclick="S.filters.free=!S.filters.free;this.classList.toggle('sel')">✓ Free Only</button>
+        <button class="fm-opt ${!S.filters.free?'sel':''}" onclick="S.filters.free=false">Any</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:22px">
+      <button class="btn-ghost" onclick="S.filters={virt:false,free:false,cat:''};closeModal();go('search',S.q)" style="flex:1">Reset</button>
+      <button class="btn-primary" onclick="closeModal();go('search',S.q)" style="flex:2">Apply Filters</button>
+    </div>`);
+}
+function setFmCat(c,btn){document.querySelectorAll('#fm-cat .fm-opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');S.filters.cat=c==='All'?'':c;}
+
+/* ═══ CARD RENDER ═══ */
+function renderCard(ev){
+  const saved=S.saved.has(ev.id),going=S.rsvps.has(ev.id);
+  return `
+  <div class="ev-card" data-cat="${ev.cat}" onclick="openDetail(${ev.id})">
+    <div class="ev-banner" style="background:${ev.bg}">
+      <div class="ev-badge ${ev.badge.c}">${ev.badge.l}</div>
+      <button class="ev-save-btn ${saved?'saved':''}" onclick="event.stopPropagation();doSave(${ev.id},this)">${saved?'♥':'♡'}</button>
+      <span>${ev.ico}</span>
+    </div>
+    <div class="ev-body">
+      <div class="ev-chips">${ev.chips.map(ch=>`<span class="ch ${ch.c}">${ch.l}</span>`).join('')}</div>
+      <div class="ev-title">${ev.title}</div>
+      <div class="ev-meta"><span>📅 ${ev.date} · ${ev.time}</span><span>📍 ${ev.mode}</span></div>
+      <div class="ev-foot">
+        <div style="display:flex;align-items:center">
+          <div class="av-stack">${[0,1,2].map(i=>`<div class="av">${['A','B','C'][i]}</div>`).join('')}</div>
+          <span class="av-ct">+${ev.atts.toLocaleString()}</span>
+        </div>
+        <button class="rsvp-btn ${going?'going':''}" onclick="event.stopPropagation();doRsvp(${ev.id},this)">${going?'✓ Going!':'RSVP →'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function doSave(id,btn){
+  const ev=EVENTS.find(e=>e.id===id);
+  if(S.saved.has(id)){S.saved.delete(id);btn.textContent='♡';btn.classList.remove('saved');toast('💔','Removed',ev.title);}
+  else{S.saved.add(id);btn.textContent='♥';btn.classList.add('saved');toast('❤️','Saved!',ev.title);}
+  persist();updProfile();
+}
+function doRsvp(id,btn){
+  const ev=EVENTS.find(e=>e.id===id);
+  if(S.rsvps.has(id)){S.rsvps.delete(id);btn.textContent='RSVP →';btn.classList.remove('going');toast('❌','Cancelled',ev.title);}
+  else{S.rsvps.add(id);btn.textContent='✓ Going!';btn.classList.add('going');toast('🎉','RSVP Confirmed!',ev.title);}
+  persist();updProfile();
+}
+function updProfile(){
+  const s=document.getElementById('ps-sv');if(s)s.textContent=S.saved.size;
+  const e=document.getElementById('ps-ev');if(e)e.textContent=12+S.rsvps.size;
+}
+function openDetail(id){go('detail',id);}
+
+/* ═══ HOME ═══ */
+const TABS={
+  recommended:{lbl:'EVENTS <span style="color:var(--lime)">FOR YOU</span>',ids:[1,2,7,10,3,9]},
+  trending:   {lbl:'🔥 <span style="color:var(--coral)">TRENDING</span> NOW',ids:[1,2,8,4,7,5]},
+  upcoming:   {lbl:'<span style="color:var(--cyan)">UPCOMING</span> EVENTS',ids:[6,10,2,11,9,12]},
+  virtual:    {lbl:'🌍 <span style="color:var(--violet)">VIRTUAL</span> EVENTS',ids:[1,3,7,9,10,5]},
+  free:       {lbl:'<span style="color:var(--mint)">FREE</span> EVENTS',ids:[1,2,3,5,6,7,9,10]},
+};
+
+function switchTab(tab,btn){
+  document.querySelectorAll('#home-tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');S.tab=tab;
+  document.getElementById('tab-lbl').innerHTML=TABS[tab].lbl;
+  document.getElementById('home-grid').innerHTML=TABS[tab].ids.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean).map(renderCard).join('');
+}
+
+function renderHome(){
+  /* Ticker */
+  const items=[...TICKERS,...TICKERS];
+  document.getElementById('ticker-track').innerHTML=items.map(t=>`<span class="ticker-item">${t}<span class="tick-sep"> ◆ </span></span>`).join('');
+
+  /* Featured */
+  const F=EVENTS[1];
+  document.getElementById('feat-slot').innerHTML=`
+    <div class="featured">
+      <div class="feat-body">
+        <div class="feat-label"><span class="feat-star">⭐</span> FEATURED EVENT OF THE WEEK</div>
+        <div class="feat-title">${F.title}</div>
+        <div class="feat-desc">${F.desc.substring(0,160)}...</div>
+        <div class="feat-pills">
+          ${F.chips.map(ch=>`<span class="feat-pill ${ch.c}" style="padding:4px 12px;border-radius:6px">${ch.l}</span>`).join('')}
+          ${F.free?`<span class="feat-pill ch-mint">✓ Free</span>`:''}
+        </div>
+        <div class="feat-metas">
+          <div class="fm-i">📅 <b>${F.date}</b></div>
+          <div class="fm-i">📍 <b>${F.loc}</b></div>
+          <div class="fm-i">👥 <b>${F.atts.toLocaleString()}+ going</b></div>
+          <div class="fm-i">🎟️ <b>${F.cap-F.atts} spots left</b></div>
+        </div>
+        <button class="btn-primary" style="margin-top:22px" onclick="openDetail(${F.id})">View Event →</button>
+      </div>
+      <div class="feat-side">
+        <div class="feat-icon">${F.ico}</div>
+        <div class="cd-box">
+          <div class="cd-lbl">Event starts in</div>
+          <div class="cd-nums">
+            <div class="cd-unit"><div class="cd-n" id="cd-d">18</div><div class="cd-s">Days</div></div>
+            <div class="cd-unit"><div class="cd-n" id="cd-h">06</div><div class="cd-s">Hrs</div></div>
+            <div class="cd-unit"><div class="cd-n" id="cd-m">44</div><div class="cd-s">Min</div></div>
+            <div class="cd-unit"><div class="cd-n" id="cd-s2">00</div><div class="cd-s">Sec</div></div>
+          </div>
+        </div>
+        <button class="feat-rsvp" onclick="openDetail(${F.id})">RSVP FREE →</button>
+      </div>
+    </div>`;
+
+  /* Grid */
+  document.getElementById('home-grid').innerHTML=TABS[S.tab].ids.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean).map(renderCard).join('');
+
+  /* XP */
+  setTimeout(()=>{const f=document.getElementById('xp-fill');if(f)f.style.width='65%';},150);
+
+  /* Badges */
+  document.getElementById('badges-row').innerHTML=BADGES.map(b=>`
+    <div class="bx ${b.lk?'lk':''}" onclick="${b.lk?'toast(\'🔒\',\'Locked\',\'Keep attending to unlock!\')':'toast(\'🏅\',\''+b.l+'\',\'Badge earned!\')'}">
+      ${b.e}<span class="tip">${b.l}</span>
+    </div>`).join('');
+
+  /* Locations */
+  document.getElementById('loc-grid').innerHTML=LOCS.map(l=>`
+    <div class="loc-card" onclick="go('search','${l.name}')">
+      <div class="loc-icon">${l.ico}</div>
+      <div class="loc-name">${l.name}</div>
+      <div class="loc-ct">${l.ct}</div>
+    </div>`).join('');
+
+  /* Hero cards */
+  const hc=[
+    {tag:"🔥 Trending",col:"var(--coral)",ico:"🚀",title:"Google Internship Session",meta:"Tomorrow · 3 PM · Virtual · Free",id:1},
+    {tag:"💻 Hackathon",col:"var(--cyan)",ico:"⚡",title:"HackMIT 2025",meta:"Mar 15–16 · MIT Campus · $25K",id:2},
+    {tag:"👩‍💻 Summit",col:"var(--violet)",ico:"👩‍💻",title:"Women in Tech Summit",meta:"Mar 22 · Stanford + Virtual · Free",id:7},
+  ];
+  document.getElementById('hero-cards').innerHTML=hc.map(c=>`
+    <div class="hcard" onclick="openDetail(${c.id})">
+      <div class="hc-tag" style="color:${c.col}">${c.tag}</div>
+      <div class="hc-title">${c.title}</div>
+      <div class="hc-meta">${c.meta}</div>
+      <div class="hc-foot"><span style="font-size:22px">${c.ico}</span><span class="hc-link">View →</span></div>
+    </div>`).join('');
+
+  /* Pills */
+  const pills=['All','Career','Tech','Arts','Networking','Wellness','Hackathon','Virtual','Free'];
+  document.getElementById('home-pills').innerHTML=pills.map(p=>`<span class="pill" onclick="doTagSearch('${p}')">${p}</span>`).join('');
+
+  animCounters();startCd();updProfile();
+}
+
+/* ═══ COUNTERS ═══ */
+function animCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const tgt=parseInt(el.dataset.target),sfx=el.dataset.sfx||'+';
+    let v=0;const step=tgt/60;
+    const t=setInterval(()=>{v=Math.min(v+step,tgt);el.textContent=Math.floor(v).toLocaleString()+(v>=tgt?sfx:'');if(v>=tgt)clearInterval(t);},16);
+  });
+}
+
+/* ═══ COUNTDOWN ═══ */
+let _cd;
+function startCd(){
+  if(_cd)clearInterval(_cd);
+  const tgt=new Date();tgt.setDate(tgt.getDate()+18);tgt.setHours(6);tgt.setMinutes(44);
+  _cd=setInterval(()=>{
+    const diff=tgt-new Date();if(diff<=0){clearInterval(_cd);return;}
+    const d=Math.floor(diff/864e5),h=Math.floor((diff%864e5)/36e5),m=Math.floor((diff%36e5)/6e4),s=Math.floor((diff%6e4)/1e3);
+    const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=String(v).padStart(2,'0');};
+    set('cd-d',d);set('cd-h',h);set('cd-m',m);set('cd-s2',s);
+  },1000);
+}
+
+/* ═══ SEARCH ═══ */
+function doSearch(){S.q=document.getElementById('main-q').value;go('search',S.q);}
+function doPageSearch(){S.q=document.getElementById('search-q').value;renderSearch(S.q);}
+function doTagSearch(tag){S.q=tag==='All'?'':tag;go('search',S.q);}
+
+function filterEvts(q){
+  let r=[...EVENTS];
+  const lq=(q||'').toLowerCase().trim();
+  if(lq&&lq!=='all')r=r.filter(e=>e.title.toLowerCase().includes(lq)||e.cat.includes(lq)||e.loc.toLowerCase().includes(lq)||e.org.toLowerCase().includes(lq)||(e.tags||[]).some(t=>t.includes(lq)));
+  if(S.filters.virt)r=r.filter(e=>e.virtual);
+  if(S.filters.free)r=r.filter(e=>e.free);
+  if(S.filters.cat)r=r.filter(e=>e.cat===S.filters.cat);
+  return r;
+}
+
+function renderSearch(q=''){
+  S.q=q;
+  const qi=document.getElementById('search-q');if(qi)qi.value=q;
+  const pills=['All','Career','Tech','Arts','Networking','Wellness','Hackathon','Virtual','Free'];
+  const sp=document.getElementById('search-pills');
+  if(sp)sp.innerHTML=pills.map(p=>`<span class="pill ${q.toLowerCase()===p.toLowerCase()?'active':''}" onclick="doTagSearch('${p}')">${p}</span>`).join('');
+  const res=filterEvts(q);
+  const meta=document.getElementById('results-meta');
+  if(meta)meta.innerHTML=`<b style="color:var(--lime)">${res.length}</b> event${res.length!==1?'s':''} ${q?`matching "<b>${q}</b>"`:'available'}`;
+  let chips='';
+  if(S.filters.virt)chips+=`<span class="a-chip">🌍 Virtual <span onclick="S.filters.virt=false;renderSearch(S.q)">×</span></span>`;
+  if(S.filters.free)chips+=`<span class="a-chip" style="background:rgba(0,255,178,.08);border-color:rgba(0,255,178,.2);color:var(--mint)">✓ Free <span onclick="S.filters.free=false;renderSearch(S.q)">×</span></span>`;
+  if(S.filters.cat)chips+=`<span class="a-chip" style="background:rgba(0,229,255,.08);border-color:rgba(0,229,255,.2);color:var(--cyan)">${S.filters.cat} <span onclick="S.filters.cat='';renderSearch(S.q)">×</span></span>`;
+  const ac=document.getElementById('active-chips');if(ac)ac.innerHTML=chips;
+  const grid=document.getElementById('search-grid'),empty=document.getElementById('search-empty');
+  if(res.length===0){if(grid)grid.innerHTML='';if(empty)empty.style.display='block';}
+  else{if(empty)empty.style.display='none';if(grid)grid.innerHTML=res.map(renderCard).join('');}
+}
+
+/* ═══ SAVED ═══ */
+function renderSaved(){
+  const list=EVENTS.filter(e=>S.saved.has(e.id));
+  const g=document.getElementById('saved-grid'),em=document.getElementById('saved-empty');
+  if(list.length===0){if(g)g.innerHTML='';if(em)em.style.display='block';}
+  else{if(em)em.style.display='none';if(g)g.innerHTML=list.map(renderCard).join('');}
+  updProfile();
+}
+
+/* ═══ DETAIL ═══ */
+function renderDetail(id){
+  const ev=EVENTS.find(e=>e.id===id);if(!ev)return;
+  const going=S.rsvps.has(id),saved=S.saved.has(id);
+  const pct=Math.min(100,Math.round(ev.atts/ev.cap*100));
+  const sim=EVENTS.filter(e=>e.id!==id&&e.cat===ev.cat).slice(0,2);
+  document.getElementById('detail-content').innerHTML=`
+    <button class="detail-back" onclick="go('home')">← Back to events</button>
+    <div class="detail-layout">
+      <div>
+        <div class="detail-banner" style="background:${ev.bg}">${ev.ico}</div>
+        <div class="ev-chips" style="margin-bottom:12px">
+          ${ev.chips.map(ch=>`<span class="ch ${ch.c}">${ch.l}</span>`).join('')}
+          ${ev.free?'<span class="ch ch-mint">✓ Free</span>':''}
+          ${ev.virtual?'<span class="ch ch-cyan">🌍 Virtual</span>':''}
+        </div>
+        <div class="detail-title">${ev.title}</div>
+        <div class="host-row">
+          <div class="host-av">${ev.orgIco}</div>
+          <div><div class="host-name">${ev.org}</div><div class="host-role">Verified Organizer ✓</div></div>
+          <button onclick="toast('👥','Following!','You\'ll get updates from ${ev.org}')" style="margin-left:auto;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer">Follow</button>
+        </div>
+        <div class="d-label">About this event</div>
+        <div class="detail-desc">${ev.desc}</div>
+        <div class="d-label">Event details</div>
+        <div class="info-grid">
+          <div class="info-item"><div class="info-icon">📅</div><div class="info-label">Date</div><div class="info-val">${ev.date}</div></div>
+          <div class="info-item"><div class="info-icon">⏰</div><div class="info-label">Time</div><div class="info-val">${ev.time}</div></div>
+          <div class="info-item"><div class="info-icon">📍</div><div class="info-label">Location</div><div class="info-val">${ev.loc}</div></div>
+          <div class="info-item"><div class="info-icon">💰</div><div class="info-label">Price</div><div class="info-val">${ev.free?'<span style="color:var(--mint)">Free 🎉</span>':'Paid'}</div></div>
+          <div class="info-item"><div class="info-icon">👥</div><div class="info-label">Registered</div><div class="info-val">${ev.atts.toLocaleString()}+ attendees</div></div>
+          <div class="info-item"><div class="info-icon">🎟️</div><div class="info-label">Capacity</div><div class="info-val">${ev.cap.toLocaleString()} spots</div></div>
+        </div>
+        <div class="d-label">Speakers</div>
+        <div class="spk-list">${ev.speakers.map(s=>`
+          <div class="spk-card">
+            <div class="spk-av">${s.i}</div>
+            <div><div class="spk-name">${s.n}</div><div class="spk-role">${s.r}</div></div>
+            <button onclick="toast('👤','${s.n}','Speaker profile coming soon')" style="margin-left:auto;padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer">View →</button>
+          </div>`).join('')}</div>
+        <div class="d-label">Agenda</div>
+        <div class="agenda">${ev.agenda.map(a=>`
+          <div class="ag-item">
+            <div class="ag-time">${a.t}</div>
+            <div><div class="ag-title">${a.ti}</div><div class="ag-sub">${a.s}</div></div>
+          </div>`).join('')}</div>
+        <div class="d-label">Tags</div>
+        <div class="tag-cloud">${(ev.tags||[]).map(t=>`<span class="etag" onclick="go('search','${t}')">#${t}</span>`).join('')}</div>
+      </div>
+      <div class="dsb">
+        <div class="dsb-card">
+          <div class="d-label">Registration</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div class="av-stack">${[0,1,2].map(i=>`<div class="av">${['A','B','C'][i]}</div>`).join('')}</div>
+            <span style="font-size:13px;font-weight:600;color:var(--muted2)"><b style="color:var(--text)">${ev.atts.toLocaleString()}+</b> registered</span>
+          </div>
+          <div class="att-bar-bg"><div class="att-bar-fill" style="width:${pct}%"></div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:18px">${ev.cap-ev.atts} spots remaining</div>
+          <button class="dsb-rsvp ${going?'going':''}" id="det-rsvp" onclick="detRsvp(${id})">
+            ${going?'✓ YOU\'RE GOING →':'🎟️ RSVP '+(ev.free?'— FREE':'')}
+          </button>
+          <button class="dsb-share" onclick="toast('🔗','Copied!','Event link copied to clipboard')">↗ Share Event</button>
+        </div>
+        <div class="dsb-card">
+          <div class="d-label">When</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">📅 ${ev.date}</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:14px">⏰ ${ev.time}</div>
+          <button onclick="toast('📅','Added!','Event saved to your calendar')" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted2);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s" onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted2)'">+ Add to Calendar</button>
+        </div>
+        <div class="dsb-card">
+          <div class="d-label">Save for later</div>
+          <button id="det-save" onclick="detSave(${id})" style="width:100%;padding:10px;border:1.5px solid ${saved?'var(--coral)':'var(--border)'};border-radius:8px;background:${saved?'rgba(255,77,109,.1)':'transparent'};color:${saved?'var(--coral)':'var(--muted2)'};font-size:13px;font-weight:700;cursor:pointer;transition:all .18s">
+            ${saved?'❤️ Event Saved':'♡ Save Event'}
+          </button>
+        </div>
+        ${sim.length?`<div class="dsb-card">
+          <div class="d-label">You might also like</div>
+          ${sim.map(e=>`
+            <div class="sim-item" onclick="openDetail(${e.id})">
+              <div class="sim-icon" style="background:${e.bg.split(',')[0].replace('linear-gradient(135deg,','').trim()}">${e.ico}</div>
+              <div><div class="sim-title">${e.title}</div><div class="sim-date">${e.date}</div></div>
+            </div>`).join('')}
+        </div>`:''}
+      </div>
+    </div>`;
+}
+
+function detRsvp(id){
+  const ev=EVENTS.find(e=>e.id===id),btn=document.getElementById('det-rsvp');
+  if(S.rsvps.has(id)){S.rsvps.delete(id);btn.className='dsb-rsvp';btn.innerHTML=`🎟️ RSVP ${ev.free?'— FREE':''}`;toast('❌','Cancelled',ev.title);}
+  else{S.rsvps.add(id);btn.className='dsb-rsvp going';btn.innerHTML="✓ YOU'RE GOING →";toast('🎉','RSVP Confirmed!',ev.title);}
+  persist();updProfile();
+}
+function detSave(id){
+  const btn=document.getElementById('det-save');
+  if(S.saved.has(id)){
+    S.saved.delete(id);
+    btn.style.cssText='width:100%;padding:10px;border:1.5px solid var(--border);border-radius:8px;background:transparent;color:var(--muted2);font-size:13px;font-weight:700;cursor:pointer';
+    btn.innerHTML='♡ Save Event';toast('💔','Removed','Removed from saved');
+  }else{
+    S.saved.add(id);
+    btn.style.cssText='width:100%;padding:10px;border:1.5px solid var(--coral);border-radius:8px;background:rgba(255,77,109,.1);color:var(--coral);font-size:13px;font-weight:700;cursor:pointer';
+    btn.innerHTML='❤️ Event Saved';toast('❤️','Saved!','Added to your saved events');
+  }
+  persist();updProfile();
+}
+
+/* ═══ PROFILE ═══ */
+function renderProfile(){
+  updProfile();
+  switchProf(S.profTab,document.querySelector('.prof-tab.active'));
+}
+function switchProf(tab,btn){
+  document.querySelectorAll('.prof-tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  S.profTab=tab;
+  const c=document.getElementById('prof-content');
+  if(tab==='rsvps'){
+    const list=EVENTS.filter(e=>S.rsvps.has(e.id));
+    c.innerHTML=list.length?`<div class="ev-grid">${list.map(renderCard).join('')}</div>`:`<div class="empty"><div class="empty-icon">🎟️</div><div class="empty-title">NO RSVPS YET</div><div class="empty-sub">Start discovering and RSVPing to events</div><button class="btn-primary" onclick="go('home')">Discover Events</button></div>`;
+  }else if(tab==='saved2'){
+    const list=EVENTS.filter(e=>S.saved.has(e.id));
+    c.innerHTML=list.length?`<div class="ev-grid">${list.map(renderCard).join('')}</div>`:`<div class="empty"><div class="empty-icon">❤️</div><div class="empty-title">NOTHING SAVED</div><div class="empty-sub">Tap ♡ on any event to save it</div><button class="btn-primary" onclick="go('home')">Discover Events</button></div>`;
+  }else if(tab==='badges'){
+    const all=[
+      {e:'🎓',n:'First Event',d:'Attend your first event',lk:false,xp:50},
+      {e:'🚀',n:'Networker',d:'Connect with 10+ people',lk:false,xp:100},
+      {e:'⚡',n:'Hacker',d:'Attend a hackathon',lk:false,xp:150},
+      {e:'🏆',n:'Champion',d:'Win a competition',lk:true,xp:300},
+      {e:'💎',n:'Elite',d:'Attend 25+ events',lk:true,xp:500},
+      {e:'🌟',n:'Legend',d:'Top 1% on platform',lk:true,xp:1000},
+      {e:'🤝',n:'Connector',d:'Refer 5 friends',lk:true,xp:200},
+      {e:'🎨',n:'Creative',d:'Attend 5 arts events',lk:true,xp:150},
+    ];
+    c.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+      ${all.map(b=>`
+        <div style="background:var(--card);border:1px solid ${b.lk?'var(--border)':'var(--border2)'};border-radius:var(--r2);padding:22px;text-align:center;${b.lk?'opacity:.4':''}">
+          <div style="font-size:38px;margin-bottom:10px">${b.e}</div>
+          <div style="font-weight:800;font-size:14px;color:var(--text);margin-bottom:5px">${b.n}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">${b.d}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--gold)">+${b.xp} XP</div>
+        </div>`).join('')}
+    </div>`;
+  }else if(tab==='interests'){
+    const items=[
+      {e:'🚀',l:'Career & Internships',on:true,col:'var(--lime)'},{e:'💻',l:'Tech & Hackathons',on:true,col:'var(--cyan)'},
+      {e:'🤝',l:'Networking',on:true,col:'var(--violet)'},{e:'🏆',l:'Competitions',on:false,col:'var(--gold)'},
+      {e:'🎨',l:'Arts & Design',on:false,col:'var(--pink)'},{e:'🌱',l:'Wellness',on:false,col:'var(--mint)'},
+      {e:'⚖️',l:'Pre-Law',on:false,col:'var(--orange)'},{e:'🌍',l:'Climate',on:false,col:'var(--mint)'},
+    ];
+    c.innerHTML=`
+      <div style="font-size:14px;color:var(--muted2);margin-bottom:22px">Toggle topics to personalize your feed.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:24px">
+        ${items.map(i=>`
+          <div onclick="
+            var on=this.dataset.on==='1';
+            this.dataset.on=on?'0':'1';
+            this.style.background=on?'transparent':'rgba('+getComputedStyle(document.documentElement).getPropertyValue('--bg3').replace('#','').match(/../g).map(h=>parseInt(h,16)).join(',')+', .1)';
+            this.style.borderColor=on?'var(--border)':'${i.col}';
+            this.style.color=on?'var(--muted)':'${i.col}';
+          " data-on="${i.on?1:0}"
+          style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);cursor:pointer;border:1.5px solid ${i.on?i.col:'var(--border)'};background:transparent;color:${i.on?i.col:'var(--muted)'};font-size:13px;font-weight:700;transition:all .18s">
+            <span style="font-size:20px">${i.e}</span>${i.l}
+          </div>`).join('')}
+      </div>
+      <button class="btn-primary" onclick="toast('✅','Saved!','Feed is being personalized for you')">Save Preferences</button>`;
+  }
+}
+
+/* ═══ BOOT ═══ */
+renderHome();
+renderNotifs();
+showOb();
+setTimeout(()=>toast('⚡','Personalized for you!','3 new events matching your profile!'),3500);
+</script>
+</body>
+</html>
